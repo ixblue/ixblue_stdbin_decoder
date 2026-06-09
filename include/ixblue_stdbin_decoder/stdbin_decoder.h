@@ -43,6 +43,7 @@ class StdBinDecoder : private boost::noncopyable
     static constexpr size_t HEADER_SIZE_V3 = 25;
     static constexpr size_t HEADER_SIZE_V4 = 27;
     static constexpr size_t HEADER_SIZE_V5 = 27;
+    static constexpr size_t HEADER_SIZE_V6 = 27;
     static constexpr size_t ANSWER_HEADER_SIZE = 5;
     static constexpr size_t CHECKSUM_SIZE = 4;
 

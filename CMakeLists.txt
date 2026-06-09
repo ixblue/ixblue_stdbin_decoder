@@ -105,6 +105,10 @@ if(BUILD_STDBIN_EXAMPLES)
     add_executable(serial_listener examples/serial_listener.cpp)
     target_link_libraries(serial_listener ${PROJECT_NAME} ${Boost_LIBRARIES} Threads::Threads)
     set_target_properties(serial_listener PROPERTIES INSTALL_RPATH "$ORIGIN/../lib")
+
+    add_executable(file_decoder examples/file_decoder.cpp)
+    target_link_libraries(file_decoder ${PROJECT_NAME} ${Boost_LIBRARIES} Threads::Threads)
+    set_target_properties(file_decoder PROPERTIES INSTALL_RPATH "$ORIGIN/../lib")
 endif()
 
 #############

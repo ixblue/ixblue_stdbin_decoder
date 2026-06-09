@@ -232,6 +232,7 @@ bool StdBinDecoder::haveEnoughBytesToParseHeader()
             case 0x03: return internalBuffer.size() >= HEADER_SIZE_V3;
             case 0x04: return internalBuffer.size() >= HEADER_SIZE_V4;
             case 0x05: return internalBuffer.size() >= HEADER_SIZE_V5;
+            case 0x06: return internalBuffer.size() >= HEADER_SIZE_V6;
             default:
                 // Errors need to clean header, pop one byte at front associated to internal buffer and thrown exception
                 internalBuffer.pop_front();
@@ -240,7 +241,7 @@ bool StdBinDecoder::haveEnoughBytesToParseHeader()
         }
         else if(internalBuffer[0] == 'A' && internalBuffer[1] == 'N')
         {
-            if(protocol_version >= 3 && protocol_version <= 5)
+            if(protocol_version >= 3 && protocol_version <= 6)
             {
                 return internalBuffer.size() >= ANSWER_HEADER_SIZE;
             }
@@ -305,10 +306,10 @@ Data::NavHeader StdBinDecoder::parseHeader(const_buffer& buffer) const
     }
 
     buffer >> res.protocolVersion;
-    if(res.protocolVersion < 2 || res.protocolVersion > 5)
+    if(res.protocolVersion < 2 || res.protocolVersion > 6)
     {
         throw std::runtime_error(
-            "Unknown protocol version. Supported protocol are version 2->5");
+            "Unknown protocol version. Supported protocol are version 2->6");
     }
 
     if(res.messageType == Data::NavHeader::MessageType::NavData)
